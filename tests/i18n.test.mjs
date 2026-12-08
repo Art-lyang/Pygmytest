@@ -64,6 +64,7 @@ test('care-guide sentences are translated as complete sentences across inline ma
 test('the care checklist translates the adult exercise wheel in the page and locale pack', async () => {
   const expected = {
     en: 'Exercise wheel (22 cm or larger for adults)',
+    ja: '回し車（成体用は直径22cm以上）',
     'zh-cn': '跑轮（成体用，22 厘米以上）',
     'zh-tw': '跑輪（成體用，22 公分以上）'
   };
@@ -74,6 +75,32 @@ test('the care checklist translates the adult exercise wheel in the page and loc
 
     const pack = await readFile(path.join(root, 'locales', `${locale}.js`), 'utf8');
     assert.ok(pack.includes(`"쳇바퀴 (성체 22cm 이상)": "${label}"`), `${locale} pack must match the checklist`);
+  }
+});
+
+test('Japanese first-day setup lists all eight supplies and tells keepers to provide water and food daily', async () => {
+  const html = await readFile(path.join(root, 'ja', 'index.html'), 'utf8');
+  const setup = html.match(/<p class="care-tip">💡 <b>初日のセッティング<\/b> — ([^<]+)<\/p>/)?.[1];
+  assert.deepEqual(setup?.split('・'), [
+    '床材5cm以上', '隠れ家（飼育している個体数＋1個）', '給水ボトル', '餌入れ', '回し車', '遊具', '温度計', '保温器具'
+  ]);
+  assert.match(html, /水と餌は毎日用意してください/);
+  assert.doesNotMatch(html, /毎日取り出さなければなりません|弊社につながる/);
+});
+
+test('the food section directs keepers to a veterinarian for tooth overgrowth in every language', async () => {
+  const expected = {
+    '.': /이빨이 너무 길어지거나 먹기 어려워하면 특수동물 진료가 가능한 수의사에게 상담하세요/,
+    en: /If the teeth become overgrown or your dormouse has trouble eating, consult a veterinarian experienced with exotic pets/,
+    ja: /歯が伸びすぎたり食べづらそうにしていたりする場合は、エキゾチックアニマルを診られる獣医師に相談してください/,
+    'zh-cn': /如果牙齿过长或进食困难，请咨询能诊治异宠的兽医/,
+    'zh-tw': /如果牙齒過長或進食困難，請諮詢能診治特殊寵物的獸醫/
+  };
+  for (const [locale, advice] of Object.entries(expected)) {
+    const html = await readFile(path.join(root, locale, 'index.html'), 'utf8');
+    const foodSection = html.match(/<summary><span class="care-ico">🍱<\/span>[\s\S]*?<\/details>/)?.[0];
+    assert.match(foodSection, advice, locale);
+    assert.doesNotMatch(foodSection, /직접 잘라|cut the teeth yourself|歯を直接切|自己去割牙/);
   }
 });
 
