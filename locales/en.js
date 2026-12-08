@@ -94,7 +94,7 @@ window.PYGMY_LOCALE={
     "세로형 아크릴 케이지 (40×40×60cm 이상 권장)": "Vertical acrylic cage (40×40×60cm or larger recommended)",
     "바닥재 (분진 적은 톱밥 계열, 5cm 이상)": "Flooring (low dust sawdust type, 5cm or more)",
     "은신처 — 개체 수 + 여유분 1개": "Hideout — population + 1 spare",
-    "쳇바퀴 (성체 22cm 이상)": "Hamster (adult over 22cm)",
+    "쳇바퀴 (성체 22cm 이상)": "Exercise wheel (22 cm or larger for adults)",
     "급수기(물병 타입) · 먹이그릇 · 웜디쉬": "Waterer (water bottle type) · Feeding bowl · Worm dish",
     "사료 — 전용 사료 + 에그푸드 + 이갈이 사료": "Feed — exclusive feed + egg food + teeth grinding feed",
     "영양제 — 칼슘 · 비타민": "Nutrients – Calcium and Vitamins",

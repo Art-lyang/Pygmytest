@@ -41,6 +41,7 @@ const locales = {
       '명이 테스트했어요': ' people have taken the test',
       '✨ 10가지 결과 모프': '✨ 10 possible morph results',
       '테스트 시작하기': 'Start the test',
+      '쳇바퀴 (성체 22cm 이상)': 'Exercise wheel (22 cm or larger for adults)',
       '🐿 Pygmy Squirrel Morph Test': '🐿 African Pygmy Dormouse (Micro Squirrel)',
       '피그미 테스트랩': 'African Pygmy Dormouse Test Lab',
       '나는 어떤 피그미 집사일까?': 'What Kind of African Pygmy Dormouse Keeper Are You?',
@@ -132,6 +133,7 @@ const locales = {
       '명이 테스트했어요': ' 人已完成测试',
       '✨ 10가지 결과 모프': '✨ 10种花色结果',
       '테스트 시작하기': '开始测试',
+      '쳇바퀴 (성체 22cm 이상)': '跑轮（成体用，22 厘米以上）',
       '🐿 Pygmy Squirrel Morph Test': '🐿 非洲睡鼠（非洲侏儒睡鼠）',
       '피그미 테스트랩': '非洲侏儒睡鼠测试实验室',
       '나는 어떤 피그미 집사일까?': '你是哪种非洲侏儒睡鼠饲养者？',
@@ -192,6 +194,7 @@ const locales = {
       '다시 해도 매번 다른 질문이 나와요!': '每次重測都會遇到不同的題目！',
       '명이 테스트했어요': ' 人已完成測驗', '✨ 10가지 결과 모프': '✨ 10種花色結果',
       '테스트 시작하기': '開始測驗', '진행도': '進度',
+      '쳇바퀴 (성체 22cm 이상)': '跑輪（成體用，22 公分以上）',
       '🐿 Pygmy Squirrel Morph Test': '🐿 非洲侏儒睡鼠（Graphiurus murinus）',
       '피그미 테스트랩': '非洲侏儒睡鼠測驗實驗室',
       '나는 어떤 피그미 집사일까?': '你是哪種非洲侏儒睡鼠飼養者？',
@@ -445,7 +448,11 @@ for (const [locale, config] of Object.entries(locales)) {
   const existing = { ...(await readExistingPack(locale)), ...config.overrides };
   const messages = await translateAll(uniqueValues, config.google, existing);
   const existingCareBlocks = await readExistingCareBlocks(locale, careBlocks);
-  const translatedBlocks = await translateAll(careBlocks, config.google, { ...existingCareBlocks, ...config.blockOverrides });
+  const translatedBlocks = await translateAll(careBlocks, config.google, {
+    ...existingCareBlocks,
+    ...config.overrides,
+    ...config.blockOverrides
+  });
   if (locale === 'en') {
     for (const source of Object.keys(messages)) messages[source] = messages[source].replaceAll('Butler', 'Keeper').replaceAll('butler', 'keeper');
   }

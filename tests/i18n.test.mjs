@@ -61,6 +61,22 @@ test('care-guide sentences are translated as complete sentences across inline ma
   }
 });
 
+test('the care checklist translates the adult exercise wheel in the page and locale pack', async () => {
+  const expected = {
+    en: 'Exercise wheel (22 cm or larger for adults)',
+    'zh-cn': '跑轮（成体用，22 厘米以上）',
+    'zh-tw': '跑輪（成體用，22 公分以上）'
+  };
+  for (const [locale, label] of Object.entries(expected)) {
+    const html = await readFile(path.join(root, locale, 'index.html'), 'utf8');
+    const checklist = html.match(/<ul class="care-check">([\s\S]*?)<\/ul>/)?.[1];
+    assert.ok(checklist?.includes(`<li>${label}</li>`), `${locale} checklist must list the exercise wheel`);
+
+    const pack = await readFile(path.join(root, 'locales', `${locale}.js`), 'utf8');
+    assert.ok(pack.includes(`"쳇바퀴 (성체 22cm 이상)": "${label}"`), `${locale} pack must match the checklist`);
+  }
+});
+
 test('Chinese packs keep critical UI and morph terminology intact', async () => {
   const simplified = await readFile(path.join(root, 'locales', 'zh-cn.js'), 'utf8');
   const traditional = await readFile(path.join(root, 'locales', 'zh-tw.js'), 'utf8');
